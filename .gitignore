@@ -1,0 +1,17 @@
+# Database lokal SQLite (data/.htaccess tetap ikut masuk ke repo)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/*.sqlite-journal
+
+# Arsip blueprint & file mentah gambar berukuran besar
+vibecoding-blueprint-energy-monitor.zip
+assets/img/Maskot*.jpeg
+
+# File sistem & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

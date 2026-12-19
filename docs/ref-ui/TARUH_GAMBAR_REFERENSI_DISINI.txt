@@ -1,0 +1,10 @@
+Taruh 1-2 gambar screenshot referensi tampilan UI (PNG/JPG/WEBP) di folder ini,
+lalu beri tahu Antigravity untuk mengekstrak desainnya ke dalam docs/04_DESIGN_SYSTEM.md.
+
+Kata kunci pencarian di Dribbble / Behance / Pinterest:
+- smart home energy dashboard UI
+- electricity usage monitor app UI
+- bento grid dashboard UI analytics
+- solar energy monitoring dashboard dark mode
+- Tesla Powerwall app UI
+- Sense home energy monitor UI
