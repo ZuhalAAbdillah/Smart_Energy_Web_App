@@ -1,0 +1,33 @@
+# Smart Energy Monitor - Proteksi Hosting (Apache / LiteSpeed)
+
+# Matikan directory listing di semua folder
+Options -Indexes
+
+# Blokir akses HTTP langsung ke database SQLite, backup, log, dan markdown
+<FilesMatch "\.(sqlite|sqlite3|sqlite-wal|sqlite-shm|sqlite-journal|db|sql|bak|log|md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Blokir akses HTTP langsung ke config.php dan file tersembunyi (.htaccess, .git, .env)
+<FilesMatch "^(config\.php|\..*)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Header keamanan dasar (aman jika mod_headers aktif)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

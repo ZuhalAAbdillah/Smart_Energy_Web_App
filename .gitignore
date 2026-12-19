@@ -4,8 +4,9 @@ data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.sqlite-journal
 
-# Arsip blueprint & file mentah gambar berukuran besar
+# Arsip blueprint, paket zip deploy & file mentah gambar berukuran besar
 vibecoding-blueprint-energy-monitor.zip
+smart-energy-siap-upload.zip
 assets/img/Maskot*.jpeg
 
 # File sistem & editor

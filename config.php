@@ -54,6 +54,15 @@ function get_db(): PDO
         mkdir($dataDir, 0755, true);
     }
 
+    // Proteksi otomatis folder data/ bila belum ada .htaccess
+    $htaccessPath = $dataDir . '/.htaccess';
+    if (!is_file($htaccessPath)) {
+        @file_put_contents(
+            $htaccessPath,
+            "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n"
+        );
+    }
+
     $pdo = new PDO('sqlite:' . DB_PATH, null, null, [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -280,7 +289,9 @@ function get_request_header(string $name): ?string
 function start_app_session(): void
 {
     if (session_status() === PHP_SESSION_NONE && PHP_SAPI !== 'cli') {
-        $isHttps = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower((string) $_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+            || ((int) ($_SERVER['SERVER_PORT'] ?? 0) === 443);
         session_set_cookie_params([
             'lifetime' => 0,
             'path'     => '/',

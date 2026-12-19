@@ -24,6 +24,7 @@ try {
 
     if ($method === 'POST') {
         $input = read_json_input();
+        require_csrf_api($input);
 
         if (!isset($input['tariff']) || !is_numeric($input['tariff'])) {
             json_response([

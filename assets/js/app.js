@@ -1001,7 +1001,10 @@
     try {
       const res = await fetch(APP_CONFIG.API_BASE + 'settings.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': APP_CONFIG.CSRF_TOKEN,
+        },
         body: JSON.stringify({ tariff: raw }),
       });
 
@@ -1383,7 +1386,10 @@
     try {
       const res = await fetch(APP_CONFIG.API_BASE + 'sessions.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': APP_CONFIG.CSRF_TOKEN,
+        },
         body: JSON.stringify({
           action: 'start',
           device_name: deviceName,
@@ -1421,7 +1427,10 @@
     try {
       const res = await fetch(APP_CONFIG.API_BASE + 'sessions.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': APP_CONFIG.CSRF_TOKEN,
+        },
         body: JSON.stringify({
           action: 'stop',
           id: state.activeSession.id,
@@ -1461,6 +1470,9 @@
     try {
       const res = await fetch(APP_CONFIG.API_BASE + 'sessions.php?id=' + encodeURIComponent(id), {
         method: 'DELETE',
+        headers: {
+          'X-CSRF-Token': APP_CONFIG.CSRF_TOKEN,
+        },
       });
 
       if (res.status === 401) {

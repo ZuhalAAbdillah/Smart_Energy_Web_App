@@ -105,10 +105,12 @@ try {
     }
 
     if ($method === 'DELETE') {
+        $input = read_json_input();
+        require_csrf_api($input);
+
         $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
         if ($id <= 0) {
-            $input = read_json_input();
-            $id    = isset($input['id']) ? (int) $input['id'] : 0;
+            $id = isset($input['id']) ? (int) $input['id'] : 0;
         }
         if ($id <= 0) {
             json_response([
@@ -134,6 +136,7 @@ try {
 
     if ($method === 'POST') {
         $input  = read_json_input();
+        require_csrf_api($input);
         $action = trim((string) ($input['action'] ?? ''));
 
         if ($action === 'start') {
